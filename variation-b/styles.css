@@ -45,8 +45,9 @@ h3 { color: var(--gold); }
 .h-display { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.05; }
 
 .wrap { margin: 0 auto; padding: 0 16px; }
-/* 15% side margins on wide screens, never narrower than the old 1120px content */
-@media (min-width: 761px) { .wrap { padding: 0 max(40px, min(15vw, (100vw - 1120px) / 2)); } }
+@media (min-width: 761px) { .wrap { padding: 0 22px; } }
+/* Keep body text readable now that the container is full width */
+main p, .site-footer p { max-width: 75ch; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; z-index: 100; background: var(--gold); color: var(--ink); padding: 10px 14px; border-radius: var(--r); }
 
@@ -384,7 +385,7 @@ section { padding: 112px 0; }
 @media (max-width: 900px) {
   .about::before { display: none; }
   .about { padding-top: 0; }
-  .about-side { margin: 0 -40px; padding: 48px 40px 48px; background: #1b232b url("img/stone-dark.webp") 0 0 / 640px; border-bottom: 3px solid var(--gold); }
+  .about-side { margin: 0 -22px; padding: 48px 22px 48px; background: #1b232b url("img/stone-dark.webp") 0 0 / 640px; border-bottom: 3px solid var(--gold); }
   .about-photos { padding-bottom: 96px; }
   .news-photo { margin-top: 24px; }
 }
