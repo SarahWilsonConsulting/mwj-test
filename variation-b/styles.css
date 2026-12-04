@@ -14,7 +14,6 @@
   --gray-ink: #1d242b;
   --rule-dark: rgba(239, 182, 97, .3);
   --r: 6px;
-  --wrap: 1200px;
   --display: "Special Gothic Expanded One", "Arial Black", system-ui, sans-serif;
   --body: "Nunito Sans", system-ui, sans-serif;
 }
@@ -45,8 +44,9 @@ h3 { color: var(--gold); }
 .h-lg { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.25; letter-spacing: 0; }
 .h-display { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.05; }
 
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
-@media (min-width: 761px) { .wrap { padding: 0 40px; } }
+.wrap { margin: 0 auto; padding: 0 16px; }
+/* 15% side margins on wide screens, never narrower than the old 1120px content */
+@media (min-width: 761px) { .wrap { padding: 0 max(40px, min(15vw, (100vw - 1120px) / 2)); } }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; z-index: 100; background: var(--gold); color: var(--ink); padding: 10px 14px; border-radius: var(--r); }
 
